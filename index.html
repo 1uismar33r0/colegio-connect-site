@@ -64,6 +64,15 @@
   .arch path { stroke: var(--muted); fill: none; stroke-width: 1.25; }
   .arch .dash { stroke-dasharray: 4 4; }
   .arch .head { fill: var(--muted); }
+  .flow { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-top: 24px; }
+  .flow figure img { height: auto; object-fit: contain; }
+  ol.steps { padding-left: 22px; max-width: 820px; }
+  ol.steps li { margin-bottom: 8px; }
+  .stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 24px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .stat b { display: block; font-size: 26px; color: var(--accent); line-height: 1.2; }
+  .stat span { font-size: 14px; color: var(--muted); }
+  .btn { display: inline-block; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 8px; margin-right: 12px; }
   ul.links { padding-left: 20px; }
   ul.links li { margin-bottom: 6px; }
   footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
@@ -74,7 +83,8 @@
   <div class="wrap">
     <a class="brand" href="#">Colegio Connect</a>
     <nav aria-label="Sections">
-      <a href="#build">Current build</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#results">Results</a>
       <a href="#status">Status</a>
       <a href="#architecture">Architecture</a>
       <a href="#design">Design</a>
@@ -89,7 +99,9 @@
   <h1>One trusted place for UPRM opportunities</h1>
   <p class="lead">Colegio Connect is a capstone prototype that brings jobs, internships, COOP positions, research openings, research participation and capstone sponsorships into one discovery experience for verified UPRM students.</p>
   <p class="meta">Capstone project · Department of Computer Science and Engineering, University of Puerto Rico at Mayagüez · Fall 2026<br>
-  Status last updated November 10, 2026 (main branch, commit f0c4efe)</p>
+  Status last updated December 14, 2026 (main branch, commit <a href="https://github.com/1uismar33r0/Colegio_Connect/tree/ce9f9b947939de0c18ab394c6a3922f256d02c2e">ce9f9b9</a>)</p>
+  <p><a class="btn" href="https://colegio-connect.onrender.com">Open the prototype</a><a href="https://github.com/1uismar33r0/Colegio_Connect">Source code</a></p>
+  <p class="meta">The prototype runs on Render’s free tier. After 15 minutes without visitors the service sleeps, so the first page can take up to a minute to load. It is a demonstration environment: its free database has no backups and expires, so do not enter real personal information.</p>
 </div>
 
 <section id="problem">
@@ -102,19 +114,68 @@
     </ul>
     <h3>Four roles</h3>
     <div class="grid">
-      <div class="card"><h3>Student</h3><p>Verified UPRM student who discovers, saves and responds to opportunities, sharing only the fields they choose.</p></div>
-      <div class="card"><h3>University office or department</h3><p>Publishes institutional opportunities under a verified UPRM label.</p></div>
-      <div class="card"><h3>External company</h3><p>Publishes only after a moderator approves the organization. Cannot browse students.</p></div>
-      <div class="card"><h3>Moderator</h3><p>Approves organizations, manages roles, acts on reports. Every action is recorded in an audit log.</p></div>
+      <div class="card"><h3>Student</h3><p>Verified UPRM student who discovers, saves and applies to opportunities, sharing only the fields they choose. Students can also form a team and publish a capstone project that seeks a sponsor.</p></div>
+      <div class="card"><h3>University office or department</h3><p>Publishes institutional opportunities under a verified UPRM label, reviews applications and requests contact with a student.</p></div>
+      <div class="card"><h3>External company</h3><p>Publishes only after a moderator approves the organization. Can post capstone calls and express interest in student projects, but cannot browse students or see team members’ contact details.</p></div>
+      <div class="card"><h3>Moderator</h3><p>Approves companies, creates UPRM offices and departments, manages roles and acts on reports. Every decision is recorded in an audit log.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="wrap">
+    <h2>End-to-end workflow</h2>
+    <p class="sub">One research position, followed from publication to a mutual introduction. The frames come from a local recording with synthetic accounts.</p>
+    <ol class="steps">
+      <li><strong>Publish.</strong> The Office of Student Research publishes an undergraduate research position. It appears in the discovery feed with a verified UPRM label.</li>
+      <li><strong>Apply.</strong> A student finds the listing and applies, choosing to share only their study area. Their study level stays private.</li>
+      <li><strong>Review.</strong> The office dashboard shows one new response. The office sees the receipt and the shared field, but not the student’s email.</li>
+      <li><strong>Request contact.</strong> The office asks to exchange email addresses. The student can accept, decline or withdraw the application.</li>
+      <li><strong>Decide.</strong> If the student accepts, both sides receive each other’s verified email. If the student declines, neither address is shared.</li>
+    </ol>
+    <div class="flow">
+      <figure>
+        <a href="screenshots/12-office-overview-response.png"><img src="screenshots/12-office-overview-response.png" alt="Office overview showing one published research position with one new response" loading="lazy"></a>
+        <figcaption><strong>Office view.</strong> The published position has one new response.</figcaption>
+      </figure>
+      <figure>
+        <a href="screenshots/13-student-contact-request.png"><img src="screenshots/13-student-contact-request.png" alt="Student view of the application receipt with the shared study area and a pending contact request" loading="lazy"></a>
+        <figcaption><strong>Student view.</strong> Same receipt, the one shared field, and a contact request waiting for the student’s decision.</figcaption>
+      </figure>
+    </div>
+    <h3>Capstone sponsorship</h3>
+    <p class="sub">There are two ways to start a capstone project. A company can publish a project call, and students apply through the same process shown above. A student team can publish its own project, and an approved company can express interest. Each team member gets a notice, and the company does not receive any member’s contact details while the request is pending.</p>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <h2>Results so far</h2>
+    <p class="sub">Measured on the main branch at commit ce9f9b9. Load and recovery figures come from a local environment, not the hosted service.</p>
+    <div class="stats">
+      <div class="stat"><b>626 / 626</b><span>automated tests passed in CI on December 14 (350 backend, 252 frontend, 24 browser)</span></div>
+      <div class="stat"><b>6.498 ms</b><span>95th-percentile discovery response, 25 virtual users, 11,762 requests, 0 errors (local)</span></div>
+      <div class="stat"><b>18 / 18</b><span>predefined search cases returned exactly the expected listings and order</span></div>
+      <div class="stat"><b>10 + 10</b><span>negative authorization tests and private-data exposure tests, all passing</span></div>
+      <div class="stat"><b>3 restarts</b><span>database restarts with no data loss; sign-in worked again within 1.111 s</span></div>
+      <div class="stat"><b>0 orgs</b><span>moderation still works: a third report hides a listing, and a moderator clears or removes it, with every step audited</span></div>
+    </div>
+    <h3>Still open</h3>
+    <ul class="links">
+      <li>The 24 browser tests use simulated API responses. At least 20 core scenarios still need to run against the real service.</li>
+      <li>A full automated security scan (OWASP ZAP) and a manual keyboard review across all roles are not yet recorded.</li>
+      <li>A company’s interest in a student project stays pending; accepting it and releasing contacts is not implemented yet.</li>
+      <li>Usability sessions with at least six participants have not been run.</li>
+      <li>Email delivery from the hosted service is not yet verified end to end.</li>
+    </ul>
   </div>
 </section>
 
 <section id="build">
   <div class="wrap">
-    <h2>Current build</h2>
-    <p class="sub">Screenshots of the running application from the main branch, captured November 10, 2026. Select an image to view it full size.</p>
-    <p class="note">The accounts, organizations and listings shown are synthetic demo data seeded into an isolated local database. Listing creation screens are not built yet, so demo listings were inserted directly.</p>
+    <h2>Earlier screens</h2>
+    <p class="sub">Screenshots from the main branch on November 10, 2026, before listing creation, applications and sponsorship were built. Select an image to view it full size.</p>
+    <p class="note">The accounts, organizations and listings shown are synthetic demo data seeded into an isolated local database. At that time listings were inserted directly; publishers now create them in the app.</p>
     <div class="shots">
       <figure>
         <a href="screenshots/04-student-discover.png"><img src="screenshots/04-student-discover.png" alt="Student discovery feed showing seven opportunities across six categories, each with a trust label" loading="lazy"></a>
@@ -163,23 +224,23 @@
 <section id="status">
   <div class="wrap">
     <h2>Milestone status</h2>
-    <p class="sub">Progress against the four milestones in the approved proposal, as of November 10, 2026.</p>
+    <p class="sub">Progress against the four milestones in the approved proposal, as of December 14, 2026. “Built” means the feature is on the main branch and its automated tests pass; it does not mean every proposal target has been measured.</p>
     <div class="table-wrap">
     <table>
-      <thead><tr><th>Milestone</th><th>Status</th><th>Done</th><th>Next</th></tr></thead>
+      <thead><tr><th>Milestone</th><th>Status</th><th>Done</th><th>Remaining</th></tr></thead>
       <tbody>
-        <tr><td>M1 · Access foundation</td><td class="status s-done">Complete</td>
-          <td>Registration and email verification, sessions with CSRF and lockout, role-based authorization, sign-in screens, email notifications, role management with audit, CI pipeline</td>
-          <td>Hosting</td></tr>
-        <tr><td>M2 · Publishing and discovery</td><td class="status s-progress">In progress</td>
-          <td>Listing data model; six-category discovery feed with filters and publisher trust rules; company approval backend; role dashboards</td>
-          <td>Listing creation, details and saving; company registration flow; load testing</td></tr>
-        <tr><td>M3 · Responses and moderation</td><td class="status s-progress">Started</td>
-          <td>Audit log; moderator review queue; data model for responses and reports</td>
-          <td>Responses with field-level consent; reporting; approve/reject screens</td></tr>
-        <tr><td>M4 · Sponsorship and acceptance</td><td class="status s-todo">Not started</td>
-          <td>—</td>
-          <td>Both sponsorship routes with contact release; security, accessibility and usability testing</td></tr>
+        <tr><td>M1 · Access foundation</td><td class="status s-done">Built</td>
+          <td>Registration with UPRM email codes, sessions with CSRF and lockout, role-based authorization, role management with audit, CI pipeline, deployment on Render</td>
+          <td>—</td></tr>
+        <tr><td>M2 · Publishing and discovery</td><td class="status s-done">Built</td>
+          <td>Office and company listing forms with draft, review, publish, close and renew steps; company registration and approval; six-category search and filters; listing details; saved listings; local load test</td>
+          <td>Load test on the hosted service</td></tr>
+        <tr><td>M3 · Responses and moderation</td><td class="status s-done">Built</td>
+          <td>Applications with field-level consent; contact request, accept, decline and withdraw; reporting with automatic hold and moderator clear or remove; audit log; company capstone calls; verification and interest notices</td>
+          <td>Decision notices by email</td></tr>
+        <tr><td>M4 · Sponsorship and final acceptance</td><td class="status s-progress">In progress</td>
+          <td>Student capstone teams and project listings; company expressions of interest with private receipts and a notice to each member; accessibility scans on key screens; database recovery trials</td>
+          <td>Team accept or decline with contact release; tests against the live service; security scan; manual keyboard review; usability sessions</td></tr>
       </tbody>
     </table>
     </div>
@@ -189,8 +250,8 @@
 <section id="architecture">
   <div class="wrap">
     <h2>Architecture</h2>
-    <p class="sub">A React single-page app talks to one Spring Boot API over REST with a session cookie and CSRF token. The API makes every authorization decision.</p>
-    <svg class="arch" viewBox="0 0 760 330" role="img" aria-label="Browser app calls the Spring Boot API, which uses PostgreSQL, an SMTP mail adapter and publishes an OpenAPI contract; GitHub Actions verifies builds">
+    <p class="sub">One Spring Boot service, deployed on Render, serves the compiled React app and the REST API from the same address. The browser sends a session cookie and a CSRF token; the service checks role, organization, ownership and consent before it returns any data. Publication, review and audit writes commit together in PostgreSQL 18, and email is sent only after the database commit. The OpenAPI 3.1 contract lists 58 paths, and the frontend’s TypeScript types are generated from it.</p>
+    <svg class="arch" viewBox="0 0 760 330" role="img" aria-label="Browser loads the React app from the Spring Boot service on Render, which uses PostgreSQL 18 and sends email through the Gmail API; GitHub Actions verifies each build before deployment">
       <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z" style="stroke:none"/></marker></defs>
       <rect x="40" y="20" width="250" height="64" rx="8"/>
       <text x="165" y="48" text-anchor="middle">Students, publishers, moderators</text>
@@ -199,15 +260,16 @@
       <text x="165" y="152" text-anchor="middle">React 19 + TypeScript app</text>
       <text x="165" y="172" text-anchor="middle" class="small">route guards · typed OpenAPI client</text>
       <rect class="hl" x="400" y="124" width="250" height="64" rx="8"/>
-      <text x="525" y="152" text-anchor="middle">Spring Boot API (Java 25)</text>
-      <text x="525" y="172" text-anchor="middle" class="small">sessions · authorization · audit</text>
+      <text x="525" y="152" text-anchor="middle">Spring Boot 4.1 service (Java 25)</text>
+      <text x="525" y="172" text-anchor="middle" class="small">on Render · sessions · authorization · audit</text>
       <rect x="300" y="246" width="150" height="56" rx="8"/>
-      <text x="375" y="279" text-anchor="middle">PostgreSQL</text>
+      <text x="375" y="270" text-anchor="middle">PostgreSQL 18</text>
+      <text x="375" y="289" text-anchor="middle" class="small">19 tables · Flyway</text>
       <rect x="470" y="246" width="150" height="56" rx="8"/>
-      <text x="545" y="270" text-anchor="middle">SMTP adapter</text>
-      <text x="545" y="289" text-anchor="middle" class="small">email codes, notices</text>
+      <text x="545" y="270" text-anchor="middle">Gmail API</text>
+      <text x="545" y="289" text-anchor="middle" class="small">codes and notices</text>
       <rect x="640" y="246" width="110" height="56" rx="8"/>
-      <text x="695" y="279" text-anchor="middle">OpenAPI</text>
+      <text x="695" y="279" text-anchor="middle">OpenAPI 3.1</text>
       <rect x="400" y="20" width="250" height="64" rx="8"/>
       <text x="525" y="48" text-anchor="middle">GitHub Actions</text>
       <text x="525" y="68" text-anchor="middle" class="small">backend, frontend, container checks</text>
@@ -237,10 +299,11 @@
   <div class="wrap">
     <h2>Team</h2>
     <div class="grid">
-      <div class="card"><h3>Cristian J. Massini Pérez</h3><p>Backend and data lead: identity, sessions, authorization policy, role management.</p></div>
-      <div class="card"><h3>Luis A. Marrero Morales</h3><p>Frontend and UX lead: React app, authentication screens, role dashboards, notifications, wireframes.</p></div>
-      <div class="card"><h3>Gabriel E. E. Rodríguez Rodríguez</h3><p>Infrastructure, security and moderation lead: CI, audit log, company review, dashboard APIs, recovery testing.</p></div>
+      <div class="card"><h3>Cristian J. Massini Pérez</h3><p>Backend and data lead: identity schema, registration and verification, login, sessions, CSRF controls and role administration. Reviewed the privacy tests.</p></div>
+      <div class="card"><h3>Luis A. Marrero Morales</h3><p>Frontend and UX lead: wireframes, React screens, typed API client, dashboards, listing details, discovery and saved listings, accessibility checks, office creation, usability plan and this site.</p></div>
+      <div class="card"><h3>Gabriel E. E. Rodríguez Rodríguez</h3><p>Infrastructure, security and moderation lead: CI, Docker and Render; authorization tests, audit and approvals, discovery APIs, listing lifecycle, responses, moderation, team projects and interest; load, recovery and email integration.</p></div>
     </div>
+    <p class="meta">Faculty advisor: Prof. Fernando Torre.</p>
   </div>
 </section>
 
@@ -250,7 +313,17 @@
     <ul class="links">
       <li><a href="docs/colegio-connect-progress-report.pdf">Progress report</a> (November 2026)</li>
       <li><a href="docs/colegio-connect-proposal.pdf">Approved project proposal</a></li>
-      <li><a href="https://github.com/1uismar33r0/Colegio_Connect">Source code on GitHub</a> — public repository</li>
+      <li><a href="https://github.com/1uismar33r0/Colegio_Connect">Source code on GitHub</a>: public repository</li>
+      <li><a href="https://colegio-connect.onrender.com">Hosted prototype</a> on Render (free tier, demonstration only)</li>
+    </ul>
+    <h3>Engineering records at commit ce9f9b9</h3>
+    <ul class="links">
+      <li><a href="https://github.com/1uismar33r0/Colegio_Connect/blob/ce9f9b947939de0c18ab394c6a3922f256d02c2e/frontend/openapi/openapi.json">API contract (OpenAPI 3.1)</a></li>
+      <li><a href="https://github.com/1uismar33r0/Colegio_Connect/blob/ce9f9b947939de0c18ab394c6a3922f256d02c2e/docs/project/traceability.md">Requirements traceability</a></li>
+      <li><a href="https://github.com/1uismar33r0/Colegio_Connect/blob/ce9f9b947939de0c18ab394c6a3922f256d02c2e/docs/testing/test-evidence.md">Test evidence</a></li>
+      <li><a href="https://github.com/1uismar33r0/Colegio_Connect/blob/ce9f9b947939de0c18ab394c6a3922f256d02c2e/docs/results/2026-12-11-discovery.md">Discovery load and search results</a></li>
+      <li><a href="https://github.com/1uismar33r0/Colegio_Connect/actions/runs/49332084028">CI run for ce9f9b9</a></li>
+      <li><a href="https://github.com/1uismar33r0/Colegio_Connect/blob/ce9f9b947939de0c18ab394c6a3922f256d02c2e/docs/environment.md">Local setup guide</a></li>
     </ul>
   </div>
 </section>
