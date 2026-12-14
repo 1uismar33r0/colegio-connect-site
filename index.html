@@ -49,12 +49,14 @@
   th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
   .status { font-weight: 600; white-space: nowrap; }
   .s-done { color: var(--done); } .s-progress { color: var(--progress); } .s-todo { color: var(--todo); }
-  .shots { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  figure { margin: 0; }
-  figure a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
-  figure img { display: block; width: 100%; height: 220px; object-fit: cover; object-position: top left; }
-  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
-  figcaption strong { color: var(--text); }
+  .demos { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
+  .demo { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .demo h3 { margin: 0 0 4px; }
+  .demo .len { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .demo ol { padding-left: 20px; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+  .demo ol li { margin-bottom: 6px; }
+  @media (max-width: 520px) { .demos { grid-template-columns: 1fr; } }
   .note { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 4px; font-size: 15px; margin: 0 0 24px; }
   .arch { width: 100%; height: auto; max-width: 760px; display: block; }
   .arch rect { fill: var(--surface); stroke: var(--line); }
@@ -64,10 +66,6 @@
   .arch path { stroke: var(--muted); fill: none; stroke-width: 1.25; }
   .arch .dash { stroke-dasharray: 4 4; }
   .arch .head { fill: var(--muted); }
-  .flow { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-top: 24px; }
-  .flow figure img { height: auto; object-fit: contain; }
-  ol.steps { padding-left: 22px; max-width: 820px; }
-  ol.steps li { margin-bottom: 8px; }
   .stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 24px; }
   .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
   .stat b { display: block; font-size: 26px; color: var(--accent); line-height: 1.2; }
@@ -83,7 +81,7 @@
   <div class="wrap">
     <a class="brand" href="#">Colegio Connect</a>
     <nav aria-label="Sections">
-      <a href="#workflow">Workflow</a>
+      <a href="#demos">Demos</a>
       <a href="#results">Results</a>
       <a href="#status">Status</a>
       <a href="#architecture">Architecture</a>
@@ -122,26 +120,48 @@
   </div>
 </section>
 
-<section id="workflow">
+<section id="demos">
   <div class="wrap">
-    <h2>End-to-end workflow</h2>
-    <p class="sub">One research position, followed from publication to a mutual introduction. The frames come from a local recording with synthetic accounts.</p>
-    <ol class="steps">
-      <li><strong>Publish.</strong> The Office of Student Research publishes an undergraduate research position. It appears in the discovery feed with a verified UPRM label.</li>
-      <li><strong>Apply.</strong> A student finds the listing and applies, choosing to share only their study area. Their study level stays private.</li>
-      <li><strong>Review.</strong> The office dashboard shows one new response. The office sees the receipt and the shared field, but not the student’s email.</li>
-      <li><strong>Request contact.</strong> The office asks to exchange email addresses. The student can accept, decline or withdraw the application.</li>
-      <li><strong>Decide.</strong> If the student accepts, both sides receive each other’s verified email. If the student declines, neither address is shared.</li>
-    </ol>
-    <div class="flow">
-      <figure>
-        <a href="screenshots/12-office-overview-response.png"><img src="screenshots/12-office-overview-response.png" alt="Office overview showing one published research position with one new response" loading="lazy"></a>
-        <figcaption><strong>Office view.</strong> The published position has one new response.</figcaption>
-      </figure>
-      <figure>
-        <a href="screenshots/13-student-contact-request.png"><img src="screenshots/13-student-contact-request.png" alt="Student view of the application receipt with the shared study area and a pending contact request" loading="lazy"></a>
-        <figcaption><strong>Student view.</strong> Same receipt, the one shared field, and a contact request waiting for the student’s decision.</figcaption>
-      </figure>
+    <h2>Demo videos by role</h2>
+    <p class="sub">Four recordings of one connected run on December 14, 2026. A moderator sets up a UPRM office and approves a company; the office and the company each publish an opportunity; a student applies to both, sharing only her study area, and accepts each contact request before any email address is shared. The videos have no sound.</p>
+    <p class="note">Recorded on a local build with synthetic accounts and organizations. Verification codes went to a local test mailbox. No real student data appears.</p>
+    <div class="demos">
+      <div class="demo">
+        <h3>Moderator</h3>
+        <p class="len">0:46 · Sets up the office, grants roles and approves the company and its internship.</p>
+        <video controls muted playsinline preload="none" poster="demos/moderator-poster.jpg" aria-label="Moderator demo recording">
+          <source src="demos/moderator.mp4" type="video/mp4">
+          <a href="demos/moderator.mp4">Download the moderator demo (MP4)</a>
+        </video>
+        <ol><li>Signs in; a wrong password is refused first.</li><li>Creates the Office of Student Research. A name that is too short is refused.</li><li>Finds the staff member by email and grants the university office role.</li><li>Reviews and approves Demo Robotics, then approves its internship so students can find it.</li><li>The audit log shows every action with its time and actor.</li></ol>
+      </div>
+      <div class="demo">
+        <h3>University office staff</h3>
+        <p class="len">1:13 · Publishes a research position and reviews an application.</p>
+        <video controls muted playsinline preload="none" poster="demos/office-staff-poster.jpg" aria-label="University office staff demo recording">
+          <source src="demos/office-staff.mp4" type="video/mp4">
+          <a href="demos/office-staff.mp4">Download the university office staff demo (MP4)</a>
+        </video>
+        <ol><li>Registers with a @upr.edu address and verifies it with an emailed code.</li><li>Signs in, but the office area stays closed until a moderator grants the office role.</li><li>With the role granted, publishes an undergraduate research assistant position. Verified offices publish directly.</li><li>Opens the new application: only the study area the student chose to share, no email. Requests contact.</li><li>After the student accepts, the student’s email appears and the office can follow up.</li></ol>
+      </div>
+      <div class="demo">
+        <h3>External company</h3>
+        <p class="len">1:13 · Registers, waits for approval, posts an internship and reviews an applicant.</p>
+        <video controls muted playsinline preload="none" poster="demos/company-poster.jpg" aria-label="External company demo recording">
+          <source src="demos/company.mp4" type="video/mp4">
+          <a href="demos/company.mp4">Download the external company demo (MP4)</a>
+        </video>
+        <ol><li>Registers Demo Robotics with a business email; a password typo is caught.</li><li>Signs in while pending approval and cannot publish yet.</li><li>Once approved, posts a software engineering internship, which goes to moderation.</li><li>Sees the internship published, then opens the applicant: only the shared field. Requests contact.</li><li>After the student consents, the student’s email is available.</li></ol>
+      </div>
+      <div class="demo">
+        <h3>Student</h3>
+        <p class="len">1:12 · Discovers, saves and applies, then decides on contact requests.</p>
+        <video controls muted playsinline preload="none" poster="demos/student-poster.jpg" aria-label="Student demo recording">
+          <source src="demos/student.mp4" type="video/mp4">
+          <a href="demos/student.mp4">Download the student demo (MP4)</a>
+        </video>
+        <ol><li>Registers; a non-UPRM address is refused, and the @upr.edu address is verified with a code.</li><li>Sets study area and level in a private profile.</li><li>Browses opportunities from verified sources, each with a trust label, and saves the internship.</li><li>Searches for “research” and applies, sharing only the study area. Applies to the saved internship the same way.</li><li>In My responses, accepts both contact requests. Only then are email addresses exchanged.</li></ol>
+      </div>
     </div>
     <h3>Capstone sponsorship</h3>
     <p class="sub">There are two ways to start a capstone project. A company can publish a project call, and students apply through the same process shown above. A student team can publish its own project, and an approved company can express interest. Each team member gets a notice, and the company does not receive any member’s contact details while the request is pending.</p>
@@ -168,56 +188,6 @@
       <li>Usability sessions with at least six participants have not been run.</li>
       <li>Email delivery from the hosted service is not yet verified end to end.</li>
     </ul>
-  </div>
-</section>
-
-<section id="build">
-  <div class="wrap">
-    <h2>Earlier screens</h2>
-    <p class="sub">Screenshots from the main branch on November 10, 2026, before listing creation, applications and sponsorship were built. Select an image to view it full size.</p>
-    <p class="note">The accounts, organizations and listings shown are synthetic demo data seeded into an isolated local database. At that time listings were inserted directly; publishers now create them in the app.</p>
-    <div class="shots">
-      <figure>
-        <a href="screenshots/04-student-discover.png"><img src="screenshots/04-student-discover.png" alt="Student discovery feed showing seven opportunities across six categories, each with a trust label" loading="lazy"></a>
-        <figcaption><strong>Student discovery feed.</strong> Six categories with keyword, category, publisher and deadline filters. Each card shows a trust label.</figcaption>
-      </figure>
-      <figure>
-        <a href="screenshots/05-student-discover-filtered.png"><img src="screenshots/05-student-discover-filtered.png" alt="Discovery feed filtered by the keyword capstone, showing two capstone listings" loading="lazy"></a>
-        <figcaption><strong>Keyword search.</strong> Filtering by “capstone” returns a company-sponsored and a student-originated project.</figcaption>
-      </figure>
-      <figure>
-        <a href="screenshots/10-institution-overview.png"><img src="screenshots/10-institution-overview.png" alt="University office overview with published opportunity counts and a recent opportunities table" loading="lazy"></a>
-        <figcaption><strong>University office overview.</strong> Published listings, responses and drafts for the office.</figcaption>
-      </figure>
-      <figure>
-        <a href="screenshots/11-company-dashboard.png"><img src="screenshots/11-company-dashboard.png" alt="Company dashboard with active listings, response counts and approval status" loading="lazy"></a>
-        <figcaption><strong>Company dashboard.</strong> Active listings and the organization's approval status.</figcaption>
-      </figure>
-      <figure>
-        <a href="screenshots/07-moderator-review-queue.png"><img src="screenshots/07-moderator-review-queue.png" alt="Moderator review queue listing three pending companies" loading="lazy"></a>
-        <figcaption><strong>Moderator review queue.</strong> Companies waiting for approval.</figcaption>
-      </figure>
-      <figure>
-        <a href="screenshots/08-moderator-accounts.png"><img src="screenshots/08-moderator-accounts.png" alt="Moderator account and role management screen" loading="lazy"></a>
-        <figcaption><strong>Role management.</strong> Moderators assign and revoke roles.</figcaption>
-      </figure>
-      <figure>
-        <a href="screenshots/09-moderator-audit-log.png"><img src="screenshots/09-moderator-audit-log.png" alt="Audit log showing a recorded role assignment" loading="lazy"></a>
-        <figcaption><strong>Audit log.</strong> Role and approval changes are recorded with actor and time.</figcaption>
-      </figure>
-      <figure>
-        <a href="screenshots/06-student-denied-moderation.png"><img src="screenshots/06-student-denied-moderation.png" alt="Access denied page shown to a student who opens the moderation area" loading="lazy"></a>
-        <figcaption><strong>Access control.</strong> A student who opens the moderation area is denied; the API enforces the same rule.</figcaption>
-      </figure>
-      <figure>
-        <a href="screenshots/01-login.png"><img src="screenshots/01-login.png" alt="Sign-in screen" loading="lazy"></a>
-        <figcaption><strong>Sign in.</strong> Server sessions with CSRF protection and lockout after repeated failures.</figcaption>
-      </figure>
-      <figure>
-        <a href="screenshots/02-register.png"><img src="screenshots/02-register.png" alt="Account registration screen" loading="lazy"></a>
-        <figcaption><strong>Registration.</strong> UPRM email with a one-time verification code.</figcaption>
-      </figure>
-    </div>
   </div>
 </section>
 

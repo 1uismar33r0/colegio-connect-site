@@ -5,7 +5,7 @@ Static project web page for the Colegio Connect capstone (UPRM, Fall 2026). No b
 ## Contents
 
 - `index.html` — the page
-- `screenshots/` — `01`–`11`: main branch (f0c4efe) captured Nov 10, 2026 (Puerto Rico time) against an isolated local stack with synthetic demo data; `12`–`13`: frames from the December local workflow recording (synthetic accounts; the student frame is cropped above the email line)
+- `demos/` — four role recordings (moderator, office staff, company, student) from one connected local run on Dec 14, 2026 (`frontend/demo-local/recordings/roles-2026-12-14-16-48` in the main repo), synthetic accounts only, with a poster frame for each
 - Status, results and links reflect Colegio_Connect main at ce9f9b9 (Dec 14, 2026)
 - `wireframes/` — four-role wireframes from `docs/Wireframes` on the `Issue-13-Wireframes` branch
 - `docs/` — approved proposal and progress report (v4)
